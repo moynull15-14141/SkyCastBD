@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>7-Day Weather Forecast | SkyCastBD Weather Intelligence</title>
-    <meta name="description" content="Explore a premium 7-day weather forecast dashboard for Bangladesh and major global cities with hourly forecasts, AQI, alerts, sunrise, sunset, and weather intelligence from SkyCastBD.">
+    <meta name="description" content="Bangladesh weather forecast with hourly conditions, 7-day outlook and modelled AQI data from SkyCastBD.">
     <meta name="keywords" content="7-day forecast Bangladesh, SkyCastBD forecast, Dhaka weather forecast, Bangladesh weather dashboard, global city weather, hourly forecast, AQI Bangladesh">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="/pages/forecast.html">
+    <link rel="canonical" href="https://sky-cast-bd.vercel.app/pages/forecast.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,7 +23,6 @@
                 <li><a href="forecast.html" class="nav-link active">Forecast</a></li>
                 <li><a href="about.html" class="nav-link">About</a></li>
                 <li><a href="../blog/index.html" class="nav-link">Blog</a></li>
-                <li><a href="store.html" class="nav-link">Store</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
             <div class="nav-actions">
@@ -205,14 +204,7 @@
                     <p>Swipe horizontally to explore changing temperature and rain probability.</p>
                 </div>
                 <div class="hourly-forecast-strip" aria-label="Hourly weather forecast">
-                    <article class="hourly-card"><time>Now</time><span>⛈</span><strong>31°</strong><small>82% rain</small></article>
-                    <article class="hourly-card"><time>12 PM</time><span>🌧</span><strong>30°</strong><small>76% rain</small></article>
-                    <article class="hourly-card"><time>1 PM</time><span>🌧</span><strong>30°</strong><small>71% rain</small></article>
-                    <article class="hourly-card"><time>2 PM</time><span>☁</span><strong>31°</strong><small>42% rain</small></article>
-                    <article class="hourly-card"><time>3 PM</time><span>⛅</span><strong>32°</strong><small>28% rain</small></article>
-                    <article class="hourly-card"><time>4 PM</time><span>🌦</span><strong>31°</strong><small>38% rain</small></article>
-                    <article class="hourly-card"><time>5 PM</time><span>🌧</span><strong>29°</strong><small>64% rain</small></article>
-                    <article class="hourly-card"><time>6 PM</time><span>☁</span><strong>28°</strong><small>35% rain</small></article>
+                    <article class="hourly-card"><time>Unavailable</time><span>…</span><strong>—</strong><small>Hourly forecast data is not connected on this page yet.</small></article>
                 </div>
             </div>
         </section>
@@ -224,16 +216,10 @@
                         <p class="forecast-kicker">Weekly outlook</p>
                         <h2 id="weeklyForecastTitle">7-day forecast</h2>
                     </div>
-                    <p>Premium forecast cards with condition summaries, daily range, and precipitation risk.</p>
+                    <p>Forecast cards with condition summaries, daily range and precipitation risk. Source and update time must be shown with live values.</p>
                 </div>
                 <div class="weekly-forecast-grid">
-                    <article class="weekly-card active"><span>Today</span><div>⛈</div><h3>Thunderstorm</h3><p>33° / 26°</p><small>82% rain chance</small></article>
-                    <article class="weekly-card"><span>Tue</span><div>🌧</div><h3>Heavy rain</h3><p>31° / 25°</p><small>78% rain chance</small></article>
-                    <article class="weekly-card"><span>Wed</span><div>☁</div><h3>Overcast</h3><p>32° / 26°</p><small>45% rain chance</small></article>
-                    <article class="weekly-card"><span>Thu</span><div>⛅</div><h3>Partly cloudy</h3><p>34° / 27°</p><small>24% rain chance</small></article>
-                    <article class="weekly-card"><span>Fri</span><div>☀</div><h3>Mainly clear</h3><p>35° / 28°</p><small>12% rain chance</small></article>
-                    <article class="weekly-card"><span>Sat</span><div>🌦</div><h3>Light shower</h3><p>33° / 27°</p><small>39% rain chance</small></article>
-                    <article class="weekly-card"><span>Sun</span><div>🌬</div><h3>Windy</h3><p>32° / 26°</p><small>18% rain chance</small></article>
+                    <article class="weekly-card"><span>Loading</span><div>…</div><h3>Forecast loading</h3><p>—</p><small>Source: Open-Meteo</small></article>
                 </div>
             </div>
         </section>
@@ -245,20 +231,11 @@
                         <p class="forecast-kicker">Risk monitoring</p>
                         <h2 id="alertsTitle">Weather alerts</h2>
                     </div>
-                    <p>Actionable alerts for Bangladesh divisions and coastal regions.</p>
+                    <p>SkyCastBD does not replace official severe-weather warnings.</p>
                 </div>
                 <div class="forecast-alert-grid">
-                    <article class="forecast-alert-card alert-heavy-rain">
-                        <span class="alert-live-indicator" style="color: #d97706;"></span>
-                        <span>⚠ <span>Heavy rainfall expected in Sylhet tonight.</span></span>
-                    </article>
-                    <article class="forecast-alert-card alert-thunderstorm">
-                        <span class="alert-live-indicator" style="color: #ef4444;"></span>
-                        <span>⚠ <span>Thunderstorm warning for coastal regions.</span></span>
-                    </article>
-                    <article class="forecast-alert-card alert-heat">
-                        <span class="alert-live-indicator" style="color: #f97316;"></span>
-                        <span>⚠ <span>Heat alert in Rajshahi division.</span></span>
+                    <article class="forecast-alert-card">
+                        <span>No verified SkyCastBD alert is available right now. For severe weather, follow official warnings from the Bangladesh Meteorological Department and local authorities.</span>
                     </article>
                 </div>
             </div>
@@ -269,17 +246,17 @@
                 <section aria-labelledby="aqiPanelTitle" class="premium-glass-card forecast-info-panel">
                     <p class="forecast-kicker">Air quality</p>
                     <h2 id="aqiPanelTitle">AQI health guidance</h2>
-                    <div class="aqi-premium-card"><strong>AQI 74</strong><span>Moderate</span><p>Safe for most people. Sensitive groups should reduce prolonged outdoor exertion.</p></div>
-                    <div class="aqi-premium-card"><strong>PM2.5</strong><span>25 µg/m³</span><p>Consider a mask near heavy traffic corridors during peak hours.</p></div>
+                    <div class="aqi-premium-card"><strong>AQI</strong><span>Unavailable on this page</span><p>Modelled AQI source and update time will be shown when this panel is connected.</p></div>
+                    <div class="aqi-premium-card"><strong>PM2.5</strong><span>Unavailable on this page</span><p>Do not use stale sample values for health decisions.</p></div>
                 </section>
                 <section aria-labelledby="sunMoonTitle" class="premium-glass-card forecast-info-panel">
                     <p class="forecast-kicker">Astronomy</p>
                     <h2 id="sunMoonTitle">Sun & moon</h2>
                     <div class="sunmoon-grid">
-                        <div><span>🌅</span><p>Sunrise</p><strong>5:15 AM</strong></div>
-                        <div><span>🌇</span><p>Sunset</p><strong>6:42 PM</strong></div>
-                        <div><span>🌙</span><p>Moon phase</p><strong>Waxing gibbous</strong></div>
-                        <div><span>⌛</span><p>Daylight</p><strong>13h 27m</strong></div>
+                        <div><span>🌅</span><p>Sunrise</p><strong>Unavailable</strong></div>
+                        <div><span>🌇</span><p>Sunset</p><strong>Unavailable</strong></div>
+                        <div><span>🌙</span><p>Moon phase</p><strong>Unavailable</strong></div>
+                        <div><span>⌛</span><p>Daylight</p><strong>Unavailable</strong></div>
                     </div>
                 </section>
             </div>
@@ -295,14 +272,7 @@
                     <p>Bangladesh-first city coverage for divisional and coastal weather awareness.</p>
                 </div>
                 <div class="city-weather-grid">
-                    <article class="city-weather-card"><h3>Dhaka</h3><span>⛈</span><strong>31°C</strong><p>Thunderstorm</p></article>
-                    <article class="city-weather-card"><h3>Sylhet</h3><span>🌧</span><strong>27°C</strong><p>Heavy rainfall</p></article>
-                    <article class="city-weather-card"><h3>Chattogram</h3><span>🌦</span><strong>30°C</strong><p>Rain showers</p></article>
-                    <article class="city-weather-card"><h3>Rajshahi</h3><span>☀</span><strong>36°C</strong><p>Hot and clear</p></article>
-                    <article class="city-weather-card"><h3>Khulna</h3><span>☁</span><strong>32°C</strong><p>Overcast</p></article>
-                    <article class="city-weather-card"><h3>Barisal</h3><span>🌧</span><strong>29°C</strong><p>Rain likely</p></article>
-                    <article class="city-weather-card"><h3>Rangpur</h3><span>⛅</span><strong>30°C</strong><p>Partly cloudy</p></article>
-                    <article class="city-weather-card"><h3>Cox’s Bazar</h3><span>🌬</span><strong>28°C</strong><p>Windy coast</p></article>
+                    <article class="city-weather-card"><h3>Bangladesh cities</h3><span>…</span><strong>Unavailable</strong><p>City values will appear only when connected to dated forecast data.</p></article>
                 </div>
             </div>
         </section>
@@ -317,12 +287,7 @@
                     <p>Track international weather for travel, business, and family abroad.</p>
                 </div>
                 <div class="city-weather-grid global-city-grid">
-                    <article class="city-weather-card"><h3>London</h3><span>☁</span><strong>14°C</strong><p>Cloudy</p></article>
-                    <article class="city-weather-card"><h3>Tokyo</h3><span>🌦</span><strong>23°C</strong><p>Light showers</p></article>
-                    <article class="city-weather-card"><h3>Dubai</h3><span>☀</span><strong>39°C</strong><p>Sunny</p></article>
-                    <article class="city-weather-card"><h3>Singapore</h3><span>⛈</span><strong>29°C</strong><p>Storm nearby</p></article>
-                    <article class="city-weather-card"><h3>New York</h3><span>⛅</span><strong>21°C</strong><p>Partly cloudy</p></article>
-                    <article class="city-weather-card"><h3>Toronto</h3><span>🌬</span><strong>12°C</strong><p>Windy</p></article>
+                    <article class="city-weather-card"><h3>Global cities</h3><span>…</span><strong>Unavailable</strong><p>Global values will appear only when connected to dated forecast data.</p></article>
                 </div>
             </div>
         </section>
@@ -349,8 +314,8 @@
             <div class="forecast-container">
                 <div class="forecast-cta-card premium-glass-card">
                     <p class="forecast-kicker">SkyCastBD intelligence</p>
-                    <h2 id="forecastCtaTitle">Stay ahead with real-time weather intelligence.</h2>
-                    <p>Explore Bangladesh and global city forecasts with premium dashboards, risk alerts, and actionable insights.</p>
+                    <h2 id="forecastCtaTitle">Check the forecast before you travel.</h2>
+                    <p>Explore Bangladesh weather forecasts with clear source and update-time labelling.</p>
                     <div class="forecast-hero-actions">
                         <a href="#bdCitiesTitle" class="forecast-btn forecast-btn-primary">Explore Cities</a>
                         <a href="#weeklyForecast" class="forecast-btn forecast-btn-ghost">View Live Forecast</a>
@@ -364,7 +329,7 @@
         <div class="footer-container">
             <div class="footer-section">
                 <h3>SkyCastBD</h3>
-                <p>Premium weather intelligence for Bangladesh and beyond.</p>
+                <p>Bangladesh-first weather and air-quality forecasts using Open-Meteo data.</p>
                 <div class="forecast-social-links" aria-label="Social links">
                     <a href="#" aria-label="SkyCastBD on Facebook">Fb</a>
                     <a href="#" aria-label="SkyCastBD on X">X</a>
