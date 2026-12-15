@@ -54,3 +54,5 @@ html[lang="en"] body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 .table{display:block;overflow-x:auto;white-space:nowrap}.table th,.table td{white-space:normal;min-width:110px}
 img{max-width:100%;height:auto}button,a{touch-action:manipulation}
+
+.table{width:100%}.table thead,.table tbody{display:table;width:100%;table-layout:fixed}

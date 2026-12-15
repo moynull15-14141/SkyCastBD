@@ -24,7 +24,7 @@ loadDecision();loadCities();loadTable();loadCity();setupSearch();
 
 // Bangla / English language toggle
 (function(){
- const dict={'হোম':'Home','ফোরকাস্ট':'Forecast','বৃষ্টি':'Rain','বাতাস':'Air Quality','ভ্রমণ':'Travel','ব্লগ':'Blog','স্টোর':'Store','ফেসবুক':'Facebook','ঘুরে দেখুন':'Explore','প্রতিষ্ঠান':'Company','আস্থা ও তথ্য':'Trust','আজকের ঢাকা':'Dhaka Today','বাতাসের মান':'Air Quality','আমাদের সম্পর্কে':'About','যোগাযোগ':'Contact','গোপনীয়তা':'Privacy','শর্তাবলি':'Terms','তথ্যের উৎস':'Data Sources','বের হওয়ার আগে আজকের আবহাওয়া সিদ্ধান্ত':'Today’s weather decision before you go out','আপনার শহর খুঁজুন':'Find your city','আজ বের হওয়ার আগে যা যা দেখবেন':'What to check before going out today','কেন SkyCastBD?':'Why SkyCastBD?','সাধারণ প্রশ্ন':'Frequently asked questions','আবহাওয়া বোঝার সহজ গাইড':'Simple weather guides','আরও দেখুন':'Explore more'};
+ const dict={'হোম':'Home','ফোরকাস্ট':'Forecast','বৃষ্টি':'Rain','বাতাস':'Air Quality','ভ্রমণ':'Travel','ব্লগ':'Blog','স্টোর':'Store','ফেসবুক':'Facebook','ঘুরে দেখুন':'Explore','প্রতিষ্ঠান':'Company','আস্থা ও তথ্য':'Trust','আজকের ঢাকা':'Dhaka Today','বাতাসের মান':'Air Quality','আমাদের সম্পর্কে':'About','যোগাযোগ':'Contact','গোপনীয়তা':'Privacy','শর্তাবলি':'Terms','তথ্যের উৎস':'Data Sources','বের হওয়ার আগে আজকের আবহাওয়া সিদ্ধান্ত':'Today’s weather decision before you go out','আপনার শহর খুঁজুন':'Find your city','আজ বের হওয়ার আগে যা যা দেখবেন':'What to check before going out today','কেন SkyCastBD?':'Why SkyCastBD?','সাধারণ প্রশ্ন':'Frequently asked questions','আবহাওয়া বোঝার সহজ গাইড':'Simple weather guides','আরও দেখুন':'Explore more','সংবাদ':'News'};
  const rev=Object.fromEntries(Object.entries(dict).map(([k,v])=>[v,k]));
  let lang=localStorage.getItem('skycast-lang')||'bn';
  function apply(){
@@ -38,7 +38,7 @@ loadDecision();loadCities();loadTable();loadCity();setupSearch();
  const nav=document.querySelector('.nav');
  if(nav&&!document.querySelector('.lang-toggle')){
    const b=document.createElement('button');b.className='lang-toggle';b.type='button';b.setAttribute('aria-label','Language / ভাষা');
-   b.onclick=()=>{lang=lang==='en'?'bn':'en';localStorage.setItem('skycast-lang',lang);apply();};
+   b.onclick=()=>{lang=lang==='en'?'bn':'en';localStorage.setItem('skycast-lang',lang);location.reload();};
    nav.appendChild(b);
  }
  apply();
@@ -134,7 +134,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
 })();
 
 // Remaining English labels
-(function(){function apply(){if(document.documentElement.lang!=='en')return;document.querySelectorAll('.mini b').forEach(e=>{if(e.textContent.trim()==='বাতাস')e.textContent='Air Quality'});document.querySelectorAll('button').forEach(b=>{if(b.getAttribute('aria-label')==='দিন ও রাতের মোড বদলান')b.setAttribute('aria-label','Toggle day and night mode');if(b.getAttribute('aria-label')==='Language / ভাষা')b.setAttribute('aria-label','Language')})}
+(function(){function apply(){if(document.documentElement.lang!=='en')return;document.querySelectorAll('.mini b').forEach(e=>{if(['বাতাস','বাতাসের মান'].includes(e.textContent.trim()))e.textContent='Air Quality'});document.querySelectorAll('button').forEach(b=>{if(b.getAttribute('aria-label')==='দিন ও রাতের মোড বদলান')b.setAttribute('aria-label','Toggle day and night mode');if(b.getAttribute('aria-label')==='Language / ভাষা')b.setAttribute('aria-label','Language')})}
 document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(apply,180)});new MutationObserver(()=>setTimeout(apply,90)).observe(document.body,{childList:true,subtree:true});apply()})();
 
 // News page English
