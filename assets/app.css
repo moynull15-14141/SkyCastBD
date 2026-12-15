@@ -29,3 +29,10 @@ html[data-theme="dark"] footer{background:#06182e}
 html[data-theme="dark"] .table th{background:#102a47}
 html[data-theme="dark"] .callout{background:linear-gradient(145deg,#2a2110,#1f1a0d);border-color:#66501f}
 html[data-theme="dark"] .search input{color:var(--ink)}
+/* Professional compact header */
+.nav{gap:14px;padding:10px 0}.brand{font-size:23px;gap:8px}.brand:before{width:32px;height:32px;border-radius:10px;font-size:20px}
+nav{font-size:15px;font-weight:600;gap:2px}nav a{padding:7px 10px}
+.follow{padding:8px 14px;font-size:14px}
+.theme-toggle,.lang-toggle{padding:7px 11px;font-size:14px;line-height:1.2}
+.lang-toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:900px){.follow{display:none}.brand{font-size:21px}nav{font-size:14px}}
