@@ -36,3 +36,19 @@ nav{font-size:15px;font-weight:600;gap:2px}nav a{padding:7px 10px}
 .theme-toggle,.lang-toggle{padding:7px 11px;font-size:14px;line-height:1.2}
 .lang-toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:900px){.follow{display:none}.brand{font-size:21px}nav{font-size:14px}}
+/* Contrast fixes + animation */
+.card p,.prose p,.mini span{color:var(--muted)}
+.trust{background:radial-gradient(circle at 90% 0,rgba(56,189,248,.45),transparent 36%),linear-gradient(145deg,#06182e,#0a2f52);color:#fff}
+.trust p{color:#dbeafe}.trust .mini{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18)}.trust .mini b{color:#fff}.trust .mini span{color:#dbeafe}
+html[data-theme="dark"] .card p,html[data-theme="dark"] .prose p{color:#c3d4e8}
+html[data-theme="dark"] a{color:#7dd3fc}
+html[data-theme="dark"] .badge{background:#123b36;color:#5eead4}
+html[data-theme="dark"] .badge.warn{background:#3a2a0d;color:#fcd34d}
+html[data-theme="dark"] .badge.bad{background:#3b1512;color:#fca5a5}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero h1,.page-hero h1{animation:rise .7s ease both}.hero p,.page-hero p{animation:rise .7s .12s ease both}.decision{animation:rise .8s .2s ease both}
+.card,.hour,.mini{transition:transform .25s ease,box-shadow .25s ease}.card:hover,.hour:hover{transform:translateY(-5px)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
+html[lang="en"] body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}

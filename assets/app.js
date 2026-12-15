@@ -43,3 +43,44 @@ loadDecision();loadCities();loadTable();loadCity();setupSearch();
  }
  apply();
 })();
+
+// Scroll reveal animation
+(function(){const els=document.querySelectorAll('section .card,section .trust,section .callout,section .prose,section .table');els.forEach(e=>e.classList.add('reveal'));if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('visible'))})();
+// Full-site English translation for common content
+(function(){
+ const extra={
+ 'বাংলাদেশের প্রতিদিনের সিদ্ধান্তের জন্য সহজ বাংলায় আবহাওয়া ও বাতাসের তথ্য।':'Simple weather and air information for everyday decisions in Bangladesh.',
+ 'তথ্য: Open-Meteo forecast ও modelled air-quality data।':'Data: Open-Meteo forecast and modelled air-quality data.',
+ 'Forecast পরিবর্তন হতে পারে। জরুরি আবহাওয়ায় সরকারি সতর্কতা অনুসরণ করুন।':'Forecasts can change. Follow official warnings during severe weather.',
+ 'আজকের ঢাকা':'Dhaka Today','ভ্রমণের আবহাওয়া':'Travel Weather','বাতাসের মান':'Air Quality',
+ 'Commuter, student ও job holderদের জন্য প্রতিদিনের সিদ্ধান্ত।':'Daily decisions for commuters, students and job holders.',
+ 'আজকের সিদ্ধান্ত দেখুন →':'See today’s decision →','ভ্রমণ পরিকল্পনা →':'Plan your trip →','AQI দেখুন →':'See AQI →',
+ 'কক্সবাজার, সিলেটসহ ভ্রমণের আগে বৃষ্টি ও তাপমাত্রা যাচাই করুন।':'Check rain and temperature before travelling to Cox’s Bazar, Sylhet and beyond.',
+ 'AQI মানে কী, কখন mask ভাববেন, সহজ ভাষায় জানুন।':'Learn what AQI means and when to consider a mask, in simple language.',
+ 'তথ্য নিয়ে আমাদের নিয়ম':'Our data principles',
+ 'আমরা অপ্রমাণিত accuracy claim করি না। প্রতিটি forecast-এর উৎস ও যাচাইয়ের সময় দেখানো হয়। AQI modelled forecast data, সরাসরি sensor reading নয়। জরুরি আবহাওয়ায় সরকারি সতর্কতা অনুসরণ করুন।':'We do not make unproven accuracy claims. Every forecast shows its source and check time. AQI is modelled forecast data, not a direct sensor reading. Follow official warnings during severe weather.',
+ 'তথ্যের উৎস ও পদ্ধতি →':'Data sources and method →',
+ 'এক নজরে প্রতিদিনের গুরুত্বপূর্ণ সিদ্ধান্ত।':'Important daily decisions at a glance.',
+ 'ছাতা লাগবে কি?':'Do you need an umbrella?','কেমন পোশাক পরবেন?':'What should you wear?','মাস্ক দরকার কি?':'Do you need a mask?','যাত্রা নিরাপদ তো?':'Is your trip safe?',
+ 'বৃষ্টির সম্ভাবনা ও পরিমাণ দেখে সিদ্ধান্ত নিন।':'Decide using rain probability and expected rainfall.',
+ 'অনুভূত তাপমাত্রা দেখে হালকা বা আরামদায়ক পোশাক বেছে নিন।':'Choose light, comfortable clothing using the feels-like temperature.',
+ 'বাতাসের মান ও ধুলিকণার মাত্রা বুঝে বাইরে বের হোন।':'Understand air quality and particle levels before going out.',
+ 'গন্তব্যের বৃষ্টি, তাপমাত্রা ও বাতাস আগে যাচাই করুন।':'Check rain, temperature and air at your destination first.',
+ 'আমরা শুধু সংখ্যা দেখাই না—সংখ্যার মানে সহজ বাংলায় বুঝিয়ে দিই। প্রতিটি তথ্যের উৎস ও যাচাইয়ের সময় দেখানো হয়, আর অপ্রমাণিত নির্ভুলতার দাবি করা হয় না।':'We do not just show numbers — we explain what they mean in simple language. Every forecast shows its source and check time, with no unproven accuracy claims.',
+ 'সহজ বাংলা':'Simple language','সবার বোঝার মতো ভাষা':'Language everyone can understand','সিদ্ধান্তভিত্তিক':'Decision-based','ছাতা, পোশাক, মাস্ক ও ভ্রমণ':'Umbrella, clothing, mask and travel','স্বচ্ছ উৎস':'Transparent sources','তথ্য কোথা থেকে এসেছে জানুন':'Know where the data comes from','বাংলাদেশকেন্দ্রিক':'Bangladesh-focused','স্থানীয় মানুষের প্রয়োজন আগে':'Local needs first',
+ 'প্রতিদিনের সিদ্ধান্তে কাজে লাগবে এমন লেখা।':'Practical guides for everyday decisions.','সব লেখা দেখুন →':'See all articles →',
+ 'বৃষ্টির সম্ভাবনা মানে কী?':'What does rain probability mean?','বাতাসের মান খারাপ হলে কী করবেন?':'What to do when air quality is poor','ভ্রমণের আগে আবহাওয়া যাচাই':'Check weather before travelling','পড়ুন →':'Read →',
+ 'ঢাকার আজকের সিদ্ধান্ত, বৃষ্টির সম্ভাবনা, বাতাসের মান ও ভ্রমণের আবহাওয়া একসঙ্গে যাচাই করুন।':'Check Dhaka’s daily decision, rain probability, air quality and travel weather together.',
+ 'ঢাকার আজকের আবহাওয়া':'Dhaka weather today'
+ };
+ const rev=Object.fromEntries(Object.entries(extra).map(([k,v])=>[v,k]));
+ function applyExtra(){
+   const lang=document.documentElement.lang==='en'?'en':'bn';
+   const map=lang==='en'?extra:rev;
+   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+   nodes.forEach(n=>{const s=n.textContent.trim();if(map[s])n.textContent=n.textContent.replace(s,map[s])});
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(applyExtra,0)});
+ applyExtra();
+})();
