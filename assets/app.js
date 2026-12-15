@@ -132,3 +132,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
  function apply(){if(document.documentElement.lang!=='en')return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const s=n.textContent.trim();if(map[s])n.textContent=n.textContent.replace(s,map[s])});if(map[document.title])document.title=map[document.title]}
  document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(apply,150)});new MutationObserver(()=>setTimeout(apply,70)).observe(document.body,{childList:true,subtree:true});apply();
 })();
+
+// Remaining English labels
+(function(){function apply(){if(document.documentElement.lang!=='en')return;document.querySelectorAll('.mini b').forEach(e=>{if(e.textContent.trim()==='বাতাস')e.textContent='Air Quality'});document.querySelectorAll('button').forEach(b=>{if(b.getAttribute('aria-label')==='দিন ও রাতের মোড বদলান')b.setAttribute('aria-label','Toggle day and night mode');if(b.getAttribute('aria-label')==='Language / ভাষা')b.setAttribute('aria-label','Language')})}
+document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(apply,180)});new MutationObserver(()=>setTimeout(apply,90)).observe(document.body,{childList:true,subtree:true});apply()})();

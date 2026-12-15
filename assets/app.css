@@ -52,3 +52,5 @@ html[data-theme="dark"] .badge.bad{background:#3b1512;color:#fca5a5}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
 html[lang="en"] body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.table{display:block;overflow-x:auto;white-space:nowrap}.table th,.table td{white-space:normal;min-width:110px}
+img{max-width:100%;height:auto}button,a{touch-action:manipulation}
