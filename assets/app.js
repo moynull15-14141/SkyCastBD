@@ -221,7 +221,9 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
        ?[['Feels like',fmt(c.apparent_temperature)+'°C'],['Humidity',fmt(c.relative_humidity_2m)+'%'],['Wind',fmt(c.wind_speed_10m)+' km/h'],['Rain chance',fmt(w.daily.precipitation_probability_max[0])+'%']]
        :[['অনুভূত',bn(fmt(c.apparent_temperature))+'°C'],['আর্দ্রতা',bn(fmt(c.relative_humidity_2m))+'%'],['বাতাস',bn(fmt(c.wind_speed_10m))+' কিমি/ঘণ্টা'],['বৃষ্টির সম্ভাবনা',bn(fmt(w.daily.precipitation_probability_max[0]))+'%']];
      $id('liveChips').innerHTML=chips.map(([k,v])=>`<span class="live-chip">${k} <b>${v}</b></span>`).join('');
-     const upd=new Intl.DateTimeFormat(en()?'en-GB':'bn-BD',{timeZone:state.tz,hour:'numeric',minute:'2-digit',hour12:true}).format(new Date());
+     let upd;
+     if(en()){upd=new Intl.DateTimeFormat('en-GB',{timeZone:state.tz,hour:'numeric',minute:'2-digit',hour12:true}).format(new Date())}
+     else{const pp=new Intl.DateTimeFormat('en-GB',{timeZone:state.tz,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const gg=t=>pp.find(x=>x.type===t).value;const HH=+gg('hour')%24;upd=`${bn(HH%12||12)}:${bn(gg('minute'))} ${HH<5?'রাত':HH<12?'সকাল':HH<16?'দুপুর':HH<19?'বিকেল':'রাত'}`}
      setStatus(state.geoNote||(en()?`Live · Open-Meteo · Updated ${upd}`:`লাইভ · Open-Meteo · আপডেট ${upd}`));
      tickClock();
    }catch(e){
@@ -234,30 +236,53 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
  function syncDecision(){if(window.__skycastDecision)window.__skycastDecision(state.lat,state.lon,state.name)}
  async function reverseName(lat,lon){
    try{
-     const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${en()?'en':'bn'}`);
-     if(!r.ok)throw new Error('geo');
-     const j=await r.json();
-     const place=j.city||j.locality||j.principalSubdivision||'';
-     const sub=[j.principalSubdivision,j.countryName].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i&&v!==place).join(' · ');
-     if(place)return{name:place,sub:sub||j.countryName||''};
+     const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=${en()?'en':'bn'}&zoom=10`);
+     if(r.ok){const j=await r.json();const a=j.address||{};
+       const place=a.city||a.town||a.village||a.county||j.name||'';
+       const sub=[a.state,a.country].filter(Boolean).filter((v,i,arr)=>arr.indexOf(v)===i&&v!==place).join(' · ');
+       if(place)return{name:place,sub:sub||a.country||''}}
    }catch(e){}
+   try{
+     const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${en()?'en':'bn'}`);
+     if(r.ok){const j=await r.json();
+       const place=j.city||j.locality||j.principalSubdivision||'';
+       const sub=[j.principalSubdivision,j.countryName].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i&&v!==place).join(' · ');
+       if(place)return{name:place,sub:sub||j.countryName||''}}
+   }catch(e){}
+   let best=null,bestD=1e9;
+   CITIES.forEach(c=>{const d=Math.hypot(c.lat-lat,c.lon-lon);if(d<bestD){bestD=d;best=c}});
+   if(best&&bestD<0.6)return{name:en()?best.en:best.name,sub:en()?'Bangladesh':'বাংলাদেশ'};
    return{name:en()?'Your location':'আপনার অবস্থান',sub:en()?'Live location':'লাইভ লোকেশন'};
  }
+ function geoError(err,manual){
+   const denied=err&&err.code===1,timeout=err&&err.code===3;
+   state.geoNote=denied
+     ?(manual
+       ?(en()?'Location is blocked in your browser — tap the lock/site-settings icon in the address bar, allow Location, then tap the target again.':'ব্রাউজারে লোকেশন বন্ধ আছে — address bar-এর lock/site settings থেকে Location Allow করে আবার টার্গেট আইকনে চাপ দিন।')
+       :(en()?'Location permission off — showing Dhaka. Tap the target icon to allow it.':'লোকেশনের অনুমতি বন্ধ — ঢাকা দেখানো হচ্ছে। টার্গেট আইকনে চাপ দিয়ে অনুমতি দিন।'))
+     :timeout
+       ?(en()?'Location timed out — showing Dhaka. Tap the target icon to try again.':'লোকেশন পেতে সময় শেষ — ঢাকা দেখানো হচ্ছে। আবার টার্গেট আইকনে চাপ দিন।')
+       :(en()?'Location unavailable — showing Dhaka. Tap the target icon to try again.':'লোকেশন পাওয়া যাচ্ছে না — ঢাকা দেখানো হচ্ছে। আবার টার্গেট আইকনে চাপ দিন।');
+   $id('livePlace').textContent=state.name;$id('livePlaceSub').textContent=state.sub;
+   setStatus(state.geoNote);
+ }
  function useMyLocation(manual){
-   if(!navigator.geolocation){setStatus(en()?'Location is not supported in this browser.':'এই ব্রাউজারে লোকেশন সাপোর্ট নেই।');return}
-   $id('livePlaceSub').textContent=en()?'Asking for location permission…':'লোকেশনের অনুমতি চাওয়া হচ্ছে…';
-   navigator.geolocation.getCurrentPosition(async pos=>{
+   if(!navigator.geolocation){state.geoNote=en()?'Location is not supported in this browser — showing Dhaka.':'এই ব্রাউজারে লোকেশন সাপোর্ট নেই — ঢাকা দেখানো হচ্ছে।';setStatus(state.geoNote);return}
+   $id('livePlaceSub').textContent=en()?'Finding your location…':'আপনার লোকেশন খোঁজা হচ্ছে…';
+   if(manual)setStatus(en()?'Asking your browser for location…':'ব্রাউজারের কাছে লোকেশনের অনুমতি চাওয়া হচ্ছে…');
+   const onOk=async pos=>{
      state.lat=+pos.coords.latitude.toFixed(4);state.lon=+pos.coords.longitude.toFixed(4);
      const place=await reverseName(state.lat,state.lon);
      state.name=place.name;state.sub=place.sub;state.geoNote='';persistPlace('geo');syncDecision();
      loadLiveWeather();scheduleRefresh();
-   },err=>{
-     $id('livePlace').textContent=state.name;$id('livePlaceSub').textContent=state.sub;
-     state.geoNote=(err&&err.code===1)
-       ?(en()?'Location permission off — showing Dhaka. Tap the target icon to allow it.':'লোকেশনের অনুমতি বন্ধ — ঢাকা দেখানো হচ্ছে। টার্গেট আইকনে চাপ দিয়ে অনুমতি দিন।')
-       :(en()?'Could not detect location — showing Dhaka.':'লোকেশন শনাক্ত করা যায়নি — ঢাকা দেখানো হচ্ছে।');
-     setStatus(state.geoNote);
-   },{enableHighAccuracy:false,timeout:9000,maximumAge:5*60*1000});
+   };
+   const tryLowAccuracy=err=>{
+     if(err&&err.code===1){geoError(err,manual);return}
+     navigator.geolocation.getCurrentPosition(onOk,e2=>geoError(e2,manual),
+       {enableHighAccuracy:false,timeout:8000,maximumAge:60000});
+   };
+   navigator.geolocation.getCurrentPosition(onOk,tryLowAccuracy,
+     {enableHighAccuracy:true,timeout:10000,maximumAge:0});
  }
  // Animated expanding search
  const searchBtn=$id('liveSearchBtn'),searchBox=$id('liveSearchBox'),input=$id('liveSearchInput'),results=$id('liveResults');
