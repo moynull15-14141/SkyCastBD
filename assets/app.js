@@ -92,7 +92,7 @@ window.__skycastDecision=loadDecision;loadDecision();loadCities();loadTable();lo
 (function(){
  const map={'ঢাকার সিদ্ধান্ত, বৃষ্টি ও বাতাসের মান এক পেজে প্রতিদিনের আপডেট আকারে দেখুন।':'See Dhaka’s decision, rain and air quality as a daily update on one page.','আজকের আপডেট পড়ুন':'Read today’s update','ঢাকার সিদ্ধান্ত দেখুন →':'See Dhaka’s decision →','আজকের আবহাওয়া সংবাদ':'Today’s weather news','আজকের আপডেট':'Today’s update','ঢাকার সিদ্ধান্ত':'Dhaka’s decision','আজকের':'Today’s','ঢাকার':'Dhaka’s','ঢাকা':'Dhaka','চট্টগ্রাম':'Chattogram','খুলনা':'Khulna','রাজশাহী':'Rajshahi','সিলেট':'Sylhet','বরিশাল':'Barishal','রংপুর':'Rangpur','ময়মনসিংহ':'Mymensingh','কক্সবাজার':'Cox’s Bazar','কুমিল্লা':'Cumilla','পরিষ্কার আকাশ':'Clear sky','আংশিক মেঘলা':'Partly cloudy','মেঘলা':'Cloudy','কুয়াশা':'Fog','বৃষ্টির ঝাপটা':'Rain showers','বজ্রসহ বৃষ্টি':'Thunderstorms','পরিবর্তনশীল আবহাওয়া':'Changeable weather','ভালো':'Good','মাঝারি':'Moderate','সংবেদনশীলদের জন্য অস্বাস্থ্যকর':'Unhealthy for sensitive groups','অস্বাস্থ্যকর':'Unhealthy','খুব অস্বাস্থ্যকর':'Very unhealthy','ছাতা সঙ্গে নিন':'Take an umbrella','ছোট ছাতা সঙ্গে রাখুন':'Carry a small umbrella','বৃষ্টির জন্য ছাতা দরকার হওয়ার সম্ভাবনা কম':'An umbrella is unlikely to be needed for rain','আজ ছাতা সঙ্গে নিয়ে বের হোন।':'Take an umbrella with you today.','আজ বৃষ্টির চেয়ে বাতাসের মানের দিকে বেশি নজর দিন।':'Pay more attention to air quality than rain today.','আজ সকালে হালকা গরম পোশাক সুবিধাজনক হবে।':'Light warm clothing will be comfortable this morning.','আজ বের হওয়ার আগে তাপমাত্রা ও বাতাসের অবস্থা দেখে নিন।':'Check temperature and air conditions before going out today.','ছাতা':'Umbrella','তাপমাত্রা':'Temperature','এখন':'Now','আজ':'Today','বাতাসের গতি':'Wind speed','তথ্য লোড হচ্ছে…':'Loading data…','তথ্য এখন পাওয়া যাচ্ছে না।':'Data is not available right now.','তথ্য পাওয়া যাচ্ছে না':'Data unavailable','খুঁজুন':'Search','বাংলা বা ইংরেজি নামে বাংলাদেশের শহর খুঁজুন।':'Search Bangladeshi cities by Bangla or English name.','বড় শহরগুলোর বর্তমান অবস্থা':'Current conditions in major cities','তথ্য কতটা নির্ভরযোগ্য?':'How reliable is the data?','জরুরি আবহাওয়ায় কী করব?':'What should I do in severe weather?','আমার শহর খুঁজে পাব কীভাবে?':'How do I find my city?','প্রতিদিন আপডেট পাব কীভাবে?':'How can I get daily updates?'};
  function tr(s){let out=s;Object.entries(map).sort((a,b)=>b[0].length-a[0].length).forEach(([k,v])=>{const esc=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');out=out.replace(new RegExp('(?<![\\u0980-\\u09FF])'+esc+'(?![\\u0980-\\u09FF])','g'),v)});out=out.replace(/বৃষ্টির সম্ভাবনা/g,'Rain probability').replace(/অনুভূত/g,'Feels like').replace(/কিমি\/ঘণ্টা/g,'km/h').replace(/তথ্য:/g,'Data:').replace(/যাচাই:/g,'Checked:').replace(/পরিবর্তন হতে পারে/g,'can change');return out}
- function apply(){if(document.documentElement.lang!=='en')return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(/[ঀ-৿]/.test(n.textContent))n.textContent=tr(n.textContent)});document.querySelectorAll('input[placeholder]').forEach(i=>i.placeholder='e.g. Dhaka, Sylhet, Cox’s Bazar')}
+ function apply(){if(document.documentElement.lang!=='en')return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(/[ঀ-৿]/.test(n.textContent))n.textContent=tr(n.textContent)});document.querySelectorAll('input[placeholder]').forEach(i=>i.placeholder='e.g. Dhaka, London, Dubai, Kathmandu')}
  document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(apply,50)});
  new MutationObserver(()=>setTimeout(apply,30)).observe(document.body,{childList:true,subtree:true});
  apply();
@@ -107,7 +107,7 @@ window.__skycastDecision=loadDecision;loadDecision();loadCities();loadTable();lo
 })();
 
 // Direct English text for key elements
-(function(){function apply(){if(document.documentElement.lang!=='en')return;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);document.querySelectorAll('.badge').forEach(e=>{const m={'বৃষ্টি':'Rain','বাতাস':'Air','ভ্রমণ':'Travel','গরম':'Heat'};if(m[e.textContent.trim()])e.textContent=m[e.textContent.trim()]});document.querySelectorAll('a').forEach(e=>{if(e.textContent.includes('সিদ্ধান্ত দেখুন'))e.textContent='See Dhaka’s decision →'});document.querySelectorAll('input[placeholder]').forEach(i=>{i.placeholder='e.g. Dhaka, Sylhet, Cox’s Bazar';i.setAttribute('aria-label','Search city')})}
+(function(){function apply(){if(document.documentElement.lang!=='en')return;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);document.querySelectorAll('.badge').forEach(e=>{const m={'বৃষ্টি':'Rain','বাতাস':'Air','ভ্রমণ':'Travel','গরম':'Heat'};if(m[e.textContent.trim()])e.textContent=m[e.textContent.trim()]});document.querySelectorAll('a').forEach(e=>{if(e.textContent.includes('সিদ্ধান্ত দেখুন'))e.textContent='See Dhaka’s decision →'});document.querySelectorAll('input[placeholder]').forEach(i=>{i.placeholder='e.g. Dhaka, London, Dubai, Kathmandu';i.setAttribute('aria-label','Search city')})}
 document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(apply,120)});new MutationObserver(()=>setTimeout(apply,60)).observe(document.body,{childList:true,subtree:true});apply()})();
 
 // Complete static-page English dictionary
@@ -326,10 +326,37 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
        const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=20&language=${en()?'en':'bn'}&format=json`);
        const j=await r.json();
        if(seq!==state.searchSeq)return;
-       let items=(j.results||[]).filter(x=>x.country_code==='BD');
-       const seen=new Set();items=items.filter(x=>{const k=(x.name||'').toLowerCase()+'|'+(x.admin1||'');if(seen.has(k))return false;seen.add(k);return true});
+       let items=j.results||[];
+       const ALIASES={
+         'india':['New Delhi','Delhi','India',28.6139,77.2090],'ভারত':['নতুন দিল্লি','দিল্লি','ভারত',28.6139,77.2090],
+         'nepal':['Kathmandu','Bagmati Province','Nepal',27.7103,85.3222],'নেপাল':['কাঠমান্ডু','বাগমতী','নেপাল',27.7103,85.3222],
+         'usa':['Washington, D.C.','District of Columbia','United States',38.9072,-77.0369],
+         'united states':['Washington, D.C.','District of Columbia','United States',38.9072,-77.0369],
+         'america':['New York','New York','United States',40.7128,-74.0060],
+         'uk':['London','England','United Kingdom',51.5074,-0.1278],'england':['London','England','United Kingdom',51.5074,-0.1278],
+         'uae':['Dubai','Dubai','United Arab Emirates',25.2048,55.2708],
+         'saudi arabia':['Riyadh','Riyadh','Saudi Arabia',24.7136,46.6753],'saudi':['Riyadh','Riyadh','Saudi Arabia',24.7136,46.6753],
+         'malaysia':['Kuala Lumpur','Kuala Lumpur','Malaysia',3.1390,101.6869],
+         'singapore':['Singapore','Singapore','Singapore',1.3521,103.8198],
+         'thailand':['Bangkok','Bangkok','Thailand',13.7563,100.5018],
+         'pakistan':['Islamabad','Islamabad','Pakistan',33.7294,73.0931],
+         'china':['Beijing','Beijing','China',39.9042,116.4074],
+         'japan':['Tokyo','Tokyo','Japan',35.6762,139.6503],
+         'australia':['Sydney','New South Wales','Australia',-33.8688,151.2093],
+         'canada':['Toronto','Ontario','Canada',43.6532,-79.3832],
+         'qatar':['Doha','Doha','Qatar',25.2854,51.5310],
+         'kuwait':['Kuwait City','Al Asimah','Kuwait',29.3759,47.9774],
+         'oman':['Muscat','Muscat','Oman',23.5880,58.3829],
+         'sri lanka':['Colombo','Western Province','Sri Lanka',6.9271,79.8612],
+         'maldives':['Malé','Malé','Maldives',4.1755,73.5093],
+         'bhutan':['Thimphu','Thimphu','Bhutan',27.4728,89.6393],
+         'myanmar':['Yangon','Yangon','Myanmar',16.8409,96.1735]
+       };
+       const alias=ALIASES[q.toLowerCase()];
+       if(alias)items=[{name:alias[0],admin1:alias[1],country:alias[2],latitude:alias[3],longitude:alias[4],country_code:'XX',population:99999999},...items];
+       const seen=new Set();items=items.filter(x=>{const k=(x.name||'').toLowerCase()+'|'+(x.admin1||'')+'|'+(x.country_code||'');if(seen.has(k))return false;seen.add(k);return true});
        items.sort((a,b)=>(b.population||0)-(a.population||0));items=items.slice(0,10);
-       if(!items.length){results.innerHTML=`<p class="live-search-note">${en()?'No place in Bangladesh found. Try the English name.':'বাংলাদেশে এই জায়গাটি পাওয়া যায়নি। ইংরেজি নাম দিয়ে চেষ্টা করুন।'}</p>`;return}
+       if(!items.length){results.innerHTML=`<p class="live-search-note">${en()?'No place found. Try the English name.':'জায়গাটি পাওয়া যায়নি। ইংরেজি নাম দিয়ে চেষ্টা করুন।'}</p>`;return}
        activeIdx=-1;results.innerHTML=items.map((x,i)=>`<button type="button" class="live-result" role="option" style="animation-delay:${i*55}ms" data-i="${i}"><span>${x.name}</span><small>${[x.admin1,x.country].filter(Boolean).join(' · ')}</small></button>`).join('');
        results.querySelectorAll('.live-result').forEach(b=>b.addEventListener('click',()=>{
          const x=items[+b.dataset.i];
