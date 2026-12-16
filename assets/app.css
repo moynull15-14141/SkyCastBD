@@ -183,3 +183,12 @@ html[data-theme="dark"] .decision-place{color:#7dd3fc}
 .type-cursor.done{animation:cursorBlink 1.2s steps(1) 3 forwards}
 @keyframes cursorBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.type-cursor{display:none}}
+
+/* Weather-reactive hero animation */
+.weather-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero[data-weather="cold"]{background:radial-gradient(circle at 85% 10%,rgba(186,230,253,.65),transparent 36%),radial-gradient(circle at 10% 90%,rgba(125,211,252,.4),transparent 34%),linear-gradient(145deg,#041a33,#0a3a63 58%,#155e86)}
+.hero[data-weather="heat"]{background:radial-gradient(circle at 85% 8%,rgba(251,191,36,.65),transparent 38%),radial-gradient(circle at 8% 92%,rgba(249,115,22,.38),transparent 34%),linear-gradient(145deg,#071a30,#0b3b66 55%,#8a5a17)}
+.hero[data-weather="rain"]{background:radial-gradient(circle at 85% 10%,rgba(100,116,139,.55),transparent 36%),radial-gradient(circle at 10% 90%,rgba(56,189,248,.3),transparent 34%),linear-gradient(145deg,#04101f,#082a4a 58%,#0c4a6e)}
+.hero[data-weather="cloudy"]{background:radial-gradient(circle at 85% 10%,rgba(203,213,225,.5),transparent 38%),radial-gradient(circle at 10% 90%,rgba(148,163,184,.35),transparent 34%),linear-gradient(145deg,#06182e,#0d3557 58%,#1e5a7d)}
+.hero{transition:background 1.2s ease}
+@media(prefers-reduced-motion:reduce){.weather-fx{display:none}}
