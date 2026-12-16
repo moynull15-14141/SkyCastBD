@@ -349,3 +349,31 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
  loadLiveWeather();scheduleRefresh();
  if(!restored)useMyLocation(false);
 })();
+
+// ===== Hero subtitle typewriter (grapheme-aware, no layout shift) =====
+(function(){
+ const el=document.getElementById('heroSubtitle');if(!el)return;
+ const isEn=document.documentElement.lang==='en';
+ const full=isEn?(el.dataset.en||el.textContent.trim()):el.textContent.trim();
+ el.setAttribute('aria-label',full);
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=full;return}
+ el.style.minHeight=el.offsetHeight+'px';
+ const textSpan=document.createElement('span');textSpan.setAttribute('aria-hidden','true');
+ const cursor=document.createElement('span');cursor.className='type-cursor';cursor.setAttribute('aria-hidden','true');
+ el.textContent='';el.append(textSpan,cursor);
+ let parts;
+ try{parts=[...new Intl.Segmenter(isEn?'en':'bn',{granularity:'grapheme'}).segment(full)].map(x=>x.segment)}
+ catch(e){parts=Array.from(full)}
+ let i=0;
+ function step(){
+   if(i<parts.length){
+     textSpan.textContent+=parts[i++];
+     const ch=parts[i-1];
+     setTimeout(step,ch===' '||ch==='—'?90:ch==='।'||ch===','||ch==='.'?170:34);
+   }else{
+     cursor.classList.add('done');
+     setTimeout(()=>{cursor.remove();el.style.minHeight=''},3800);
+   }
+ }
+ setTimeout(step,350);
+})();
