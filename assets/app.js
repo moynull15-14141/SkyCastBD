@@ -141,3 +141,159 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
 (function(){const map={'সংবাদ':'News','প্রতিদিনের আপডেট':'Daily update','আজকের আবহাওয়া সংবাদ':'Today’s weather news','ঢাকা ও বাংলাদেশের আবহাওয়া, বৃষ্টি ও বাতাসের মান নিয়ে প্রতিদিনের সংক্ষিপ্ত আপডেট।':'A daily brief on weather, rain and air quality in Dhaka and Bangladesh.','আজকের আপডেট তৈরি হচ্ছে…':'Preparing today’s update…','সকাল':'Morning','বের হওয়ার সিদ্ধান্ত':'Going-out decision','ছাতা, পোশাক ও মাস্ক নিয়ে দিনের শুরুতেই সিদ্ধান্ত নিন।':'Decide on umbrella, clothing and mask at the start of the day.','ঢাকার সিদ্ধান্ত →':'Dhaka decision →','বৃষ্টির নজরদারি':'Rain watch','আজ ও আগামীকাল কোন শহরে বৃষ্টির সম্ভাবনা বেশি দেখুন।':'See which cities have higher rain probability today and tomorrow.','বৃষ্টির আপডেট →':'Rain update →','AQI খারাপ হলে বাইরে বের হওয়ার আগে সতর্ক হোন।':'Be careful before going out when AQI is poor.','AQI আপডেট →':'AQI update →','প্রতিদিন সকালে আপডেট পেতে':'Get updates every morning','SkyCastBD Facebook Page follow করুন। প্রতিদিনের আবহাওয়া সিদ্ধান্ত সেখানে প্রকাশের ব্যবস্থা করা হচ্ছে।':'Follow the SkyCastBD Facebook page. Daily weather decisions are being prepared for publication there.','Facebook follow করুন':'Follow on Facebook','আপডেটের সময়':'Update time','শেয়ার করুন':'Share','পরিবার ও বন্ধুদের আজকের আবহাওয়া সিদ্ধান্ত জানান।':'Share today’s weather decision with family and friends.','Facebook-এ শেয়ার →':'Share on Facebook →','আগের আপডেট':'Previous updates','প্রতিদিনের আপডেট সংরক্ষণের ব্যবস্থা শীঘ্রই যোগ হবে।':'Daily update archive coming soon.','গাইড পড়ুন →':'Read guides →','আজকের আপডেট':'Today’s update','ঢাকার সিদ্ধান্ত, বৃষ্টি ও বাতাসের মান এক পেজে প্রতিদিনের আপডেট আকারে দেখুন।':'See Dhaka’s decision, rain and air quality as a daily update on one page.','আজকের আপডেট পড়ুন':'Read today’s update'};
 function apply(){if(document.documentElement.lang!=='en')return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const s=n.textContent.trim();if(map[s])n.textContent=n.textContent.replace(s,map[s])})}
 document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(apply,200)});new MutationObserver(()=>setTimeout(apply,100)).observe(document.body,{childList:true,subtree:true});apply()})();
+
+// ===== Live location hero card: clock, Bangla/English/Hijri dates, weather, animated search =====
+(function(){
+ const card=document.getElementById('liveCard');if(!card)return;
+ const $id=id=>document.getElementById(id);
+ const en=()=>document.documentElement.lang==='en';
+ const num=n=>en()?String(n):bn(n);
+ const state={lat:23.8103,lon:90.4125,name:'ঢাকা',sub:'বাংলাদেশ',tz:'Asia/Dhaka',timer:null,refresh:null,searchSeq:0};
+
+ // Bangladesh revised civil calendar (2019): 1 Boishakh = 14 April;
+ // Boishakh–Ashwin 31 days, Kartik–Magh 30, Falgun 29 (30 in leap year), Choitro 30.
+ const BN_MONTHS=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+ const EN_BN_MONTHS=['Boishakh','Joishtho','Asharh','Srabon','Bhadro','Ashwin','Kartik','Ogrohayon','Poush','Magh','Falgun','Choitro'];
+ function banglaDate(y,m,d){
+   const leap=yy=>(yy%4===0&&yy%100!==0)||yy%400===0;
+   let startYear=(m>4||(m===4&&d>=14))?y:y-1;
+   const start=Date.UTC(startYear,3,14);
+   let diff=Math.round((Date.UTC(y,m-1,d)-start)/86400000);
+   const lengths=[31,31,31,31,31,31,30,30,30,30,leap(startYear+1)?30:29,30];
+   let i=0;while(diff>=lengths[i]){diff-=lengths[i];i++}
+   return{day:diff+1,month:i,year:startYear-593};
+ }
+ function ymdInTz(tz){
+   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+   const get=t=>+parts.find(p=>p.type===t).value;
+   return{y:get('year'),m:get('month'),d:get('day')};
+ }
+ function tickClock(){
+   try{
+     const now=new Date();
+     $id('liveClock').textContent=new Intl.DateTimeFormat(en()?'en-GB':'bn-BD',{timeZone:state.tz,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+     $id('liveWeekday').textContent=new Intl.DateTimeFormat(en()?'en-GB':'bn-BD',{timeZone:state.tz,weekday:'long'}).format(now);
+     const{y,m,d}=ymdInTz(state.tz);
+     const noon=new Date(Date.UTC(y,m-1,d,12));
+     const bd=banglaDate(y,m,d);
+     $id('liveDateBn').textContent=en()?`${bd.day} ${EN_BN_MONTHS[bd.month]} ${bd.year}` :`${bn(bd.day)} ${BN_MONTHS[bd.month]} ${bn(bd.year)}`;
+     $id('liveDateEn').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(noon);
+     let hijri='';
+     try{
+       const parts=new Intl.DateTimeFormat(en()?'en-u-ca-islamic-umalqura':'bn-BD-u-ca-islamic-umalqura',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).formatToParts(noon);
+       const get=t=>(parts.find(p=>p.type===t)||{}).value||'';
+       hijri=en()?`${get('day')} ${get('month')} ${get('year')} AH` :`${get('day')} ${get('month')} ${get('year')}`;
+     }catch(e){hijri='—'}
+     $id('liveDateHijri').textContent=hijri;
+   }catch(e){/* keep previous values */}
+ }
+ function iconFor(code,isDay){
+   if(code===0)return isDay?'☀️':'🌙';
+   if(code===1||code===2)return isDay?'🌤️':'☁️';
+   if(code===3)return'☁️';
+   if(code===45||code===48)return'🌫️';
+   if(code>=51&&code<=57)return'🌦️';
+   if(code>=61&&code<=67)return'🌧️';
+   if(code>=71&&code<=77)return'❄️';
+   if(code>=80&&code<=82)return'🌦️';
+   if(code>=95)return'⛈️';
+   return'🌤️';
+ }
+ function setStatus(msg){$id('liveStatus').textContent=msg}
+ async function loadLiveWeather(){
+   card.classList.add('is-loading');
+   try{
+     const u=`https://api.open-meteo.com/v1/forecast?latitude=${state.lat}&longitude=${state.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=2`;
+     const r=await fetch(u);if(!r.ok)throw new Error('weather');
+     const w=await r.json();
+     if(w.timezone)state.tz=w.timezone;
+     const c=w.current;
+     $id('livePlace').textContent=state.name;
+     $id('livePlaceSub').textContent=state.sub;
+     $id('liveTemp').textContent=num(fmt(c.temperature_2m));
+     $id('liveCond').textContent=en()?condition(c.weather_code):condition(c.weather_code);
+     $id('liveIcon').textContent=iconFor(c.weather_code,c.is_day);
+     const max=w.daily.temperature_2m_max[0],min=w.daily.temperature_2m_min[0];
+     $id('liveRange').textContent=en()?`Today ${fmt(min)}° – ${fmt(max)}°C`:`আজ ${bn(fmt(min))}° – ${bn(fmt(max))}°C`;
+     const chips=en()
+       ?[['Feels like',fmt(c.apparent_temperature)+'°C'],['Humidity',fmt(c.relative_humidity_2m)+'%'],['Wind',fmt(c.wind_speed_10m)+' km/h'],['Rain chance',fmt(w.daily.precipitation_probability_max[0])+'%']]
+       :[['অনুভূত',bn(fmt(c.apparent_temperature))+'°C'],['আর্দ্রতা',bn(fmt(c.relative_humidity_2m))+'%'],['বাতাস',bn(fmt(c.wind_speed_10m))+' কিমি/ঘণ্টা'],['বৃষ্টির সম্ভাবনা',bn(fmt(w.daily.precipitation_probability_max[0]))+'%']];
+     $id('liveChips').innerHTML=chips.map(([k,v])=>`<span class="live-chip">${k} <b>${v}</b></span>`).join('');
+     const upd=new Intl.DateTimeFormat(en()?'en-GB':'bn-BD',{timeZone:state.tz,hour:'numeric',minute:'2-digit',hour12:true}).format(new Date());
+     setStatus(en()?`Live · Open-Meteo · Updated ${upd}`:`লাইভ · Open-Meteo · আপডেট ${upd}`);
+     tickClock();
+   }catch(e){
+     setStatus(en()?'Live data is unavailable right now.':'এই মুহূর্তে লাইভ তথ্য পাওয়া যাচ্ছে না।');
+     $id('liveCond').textContent=en()?'Please try again shortly':'কিছুক্ষণ পরে আবার চেষ্টা করুন';
+   }finally{card.classList.remove('is-loading')}
+ }
+ function scheduleRefresh(){clearInterval(state.refresh);state.refresh=setInterval(loadLiveWeather,10*60*1000)}
+ async function reverseName(lat,lon){
+   try{
+     const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${en()?'en':'bn'}`);
+     if(!r.ok)throw new Error('geo');
+     const j=await r.json();
+     const place=j.city||j.locality||j.principalSubdivision||'';
+     const sub=[j.principalSubdivision,j.countryName].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i&&v!==place).join(' · ');
+     if(place)return{name:place,sub:sub||j.countryName||''};
+   }catch(e){}
+   return{name:en()?'Your location':'আপনার অবস্থান',sub:en()?'Live location':'লাইভ লোকেশন'};
+ }
+ function useMyLocation(manual){
+   if(!navigator.geolocation){setStatus(en()?'Location is not supported in this browser.':'এই ব্রাউজারে লোকেশন সাপোর্ট নেই।');return}
+   $id('livePlaceSub').textContent=en()?'Asking for location permission…':'লোকেশনের অনুমতি চাওয়া হচ্ছে…';
+   navigator.geolocation.getCurrentPosition(async pos=>{
+     state.lat=+pos.coords.latitude.toFixed(4);state.lon=+pos.coords.longitude.toFixed(4);
+     const place=await reverseName(state.lat,state.lon);
+     state.name=place.name;state.sub=place.sub;
+     loadLiveWeather();scheduleRefresh();
+   },err=>{
+     $id('livePlace').textContent=state.name;$id('livePlaceSub').textContent=state.sub;
+     if(err&&err.code===1)setStatus(en()?'Location permission denied — showing Dhaka. Search or allow location to change it.':'লোকেশনের অনুমতি পাওয়া যায়নি — ঢাকা দেখানো হচ্ছে। সার্চ করে বা অনুমতি দিয়ে বদলাতে পারবেন।');
+     else setStatus(en()?'Could not detect location — showing Dhaka.':'লোকেশন শনাক্ত করা যায়নি — ঢাকা দেখানো হচ্ছে।');
+   },{enableHighAccuracy:false,timeout:9000,maximumAge:5*60*1000});
+ }
+ // Animated expanding search
+ const searchBtn=$id('liveSearchBtn'),searchBox=$id('liveSearchBox'),input=$id('liveSearchInput'),results=$id('liveResults');
+ let debounce=null;
+ function toggleSearch(force){
+   const open=typeof force==='boolean'?force:!searchBox.classList.contains('open');
+   if(open){searchBox.hidden=false;void searchBox.offsetHeight;searchBox.classList.add('open');setTimeout(()=>input.focus(),260)}
+   else{searchBox.classList.remove('open');setTimeout(()=>{if(!searchBox.classList.contains('open'))searchBox.hidden=true},480)}
+   searchBtn.setAttribute('aria-expanded',String(open));
+ }
+ searchBtn.addEventListener('click',()=>toggleSearch());
+ $id('liveLocateBtn').addEventListener('click',()=>useMyLocation(true));
+ input.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){toggleSearch(false);searchBtn.focus()}
+   if(e.key==='Enter'){const first=results.querySelector('.live-result');if(first)first.click()}
+ });
+ input.addEventListener('input',()=>{
+   clearTimeout(debounce);
+   const q=input.value.trim();
+   if(q.length<2){results.innerHTML='';return}
+   debounce=setTimeout(async()=>{
+     const seq=++state.searchSeq;
+     results.innerHTML=`<p class="live-search-note">${en()?'Searching…':'খোঁজা হচ্ছে…'}</p>`;
+     try{
+       const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${en()?'en':'bn'}&format=json`);
+       const j=await r.json();
+       if(seq!==state.searchSeq)return;
+       const items=j.results||[];
+       if(!items.length){results.innerHTML=`<p class="live-search-note">${en()?'No place found. Try the English name.':'জায়গাটি পাওয়া যায়নি। ইংরেজি নাম দিয়ে চেষ্টা করুন।'}</p>`;return}
+       results.innerHTML=items.map((x,i)=>`<button type="button" class="live-result" role="option" style="animation-delay:${i*55}ms" data-i="${i}"><span>${x.name}</span><small>${[x.admin1,x.country].filter(Boolean).join(' · ')}</small></button>`).join('');
+       results.querySelectorAll('.live-result').forEach(b=>b.addEventListener('click',()=>{
+         const x=items[+b.dataset.i];
+         state.lat=x.latitude;state.lon=x.longitude;state.name=x.name;
+         state.sub=[x.admin1,x.country].filter(Boolean).join(' · ');
+         toggleSearch(false);input.value='';results.innerHTML='';
+         loadLiveWeather();scheduleRefresh();
+       }));
+     }catch(e){if(seq===state.searchSeq)results.innerHTML=`<p class="live-search-note">${en()?'Search is unavailable right now.':'সার্চ এখন কাজ করছে না।'}</p>`}
+   },350);
+ });
+ // Init: Dhaka instantly, then ask browser for live location (user-requested behaviour)
+ tickClock();state.timer=setInterval(tickClock,1000);
+ loadLiveWeather();scheduleRefresh();
+ useMyLocation(false);
+})();
