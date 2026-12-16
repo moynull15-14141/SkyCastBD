@@ -192,3 +192,8 @@ html[data-theme="dark"] .decision-place{color:#7dd3fc}
 .hero[data-weather="cloudy"]{background:radial-gradient(circle at 85% 10%,rgba(203,213,225,.5),transparent 38%),radial-gradient(circle at 10% 90%,rgba(148,163,184,.35),transparent 34%),linear-gradient(145deg,#06182e,#0d3557 58%,#1e5a7d)}
 .hero{transition:background 1.2s ease}
 @media(prefers-reduced-motion:reduce){.weather-fx{display:none}}
+
+.live-results{overflow-x:hidden}
+.live-result{grid-template-columns:minmax(0,1fr) auto}
+.live-result span,.live-result small{min-width:0;overflow-wrap:anywhere}
+.live-result small{text-align:right;max-width:46%}

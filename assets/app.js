@@ -353,9 +353,9 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
          'myanmar':['Yangon','Yangon','Myanmar',16.8409,96.1735]
        };
        const alias=ALIASES[q.toLowerCase()];
-       if(alias)items=[{name:alias[0],admin1:alias[1],country:alias[2],latitude:alias[3],longitude:alias[4],country_code:'XX',population:99999999},...items];
+       if(alias){items=items.filter(x=>!(x.name||'').toLowerCase().match(/^(india|nepal)$/)||x.admin1);items=[{name:alias[0],admin1:alias[1],country:alias[2],latitude:alias[3],longitude:alias[4],country_code:'XX',population:99999999,__alias:true},...items]}
        const seen=new Set();items=items.filter(x=>{const k=(x.name||'').toLowerCase()+'|'+(x.admin1||'')+'|'+(x.country_code||'');if(seen.has(k))return false;seen.add(k);return true});
-       items.sort((a,b)=>(b.population||0)-(a.population||0));items=items.slice(0,10);
+       items.sort((a,b)=>((b.__alias?1:0)-(a.__alias?1:0))||((b.population||0)-(a.population||0)));items=items.slice(0,10);
        if(!items.length){results.innerHTML=`<p class="live-search-note">${en()?'No place found. Try the English name.':'জায়গাটি পাওয়া যায়নি। ইংরেজি নাম দিয়ে চেষ্টা করুন।'}</p>`;return}
        activeIdx=-1;results.innerHTML=items.map((x,i)=>`<button type="button" class="live-result" role="option" style="animation-delay:${i*55}ms" data-i="${i}"><span>${x.name}</span><small>${[x.admin1,x.country].filter(Boolean).join(' · ')}</small></button>`).join('');
        results.querySelectorAll('.live-result').forEach(b=>b.addEventListener('click',()=>{
