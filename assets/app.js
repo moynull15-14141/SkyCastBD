@@ -87,7 +87,7 @@ loadDecision();loadCities();loadTable();loadCity();setupSearch();
 
 // Translate dynamic weather content in English mode
 (function(){
- const map={'ঢাকা':'Dhaka','চট্টগ্রাম':'Chattogram','খুলনা':'Khulna','রাজশাহী':'Rajshahi','সিলেট':'Sylhet','বরিশাল':'Barishal','রংপুর':'Rangpur','ময়মনসিংহ':'Mymensingh','কক্সবাজার':'Cox’s Bazar','কুমিল্লা':'Cumilla','পরিষ্কার আকাশ':'Clear sky','আংশিক মেঘলা':'Partly cloudy','মেঘলা':'Cloudy','কুয়াশা':'Fog','বৃষ্টির ঝাপটা':'Rain showers','বজ্রসহ বৃষ্টি':'Thunderstorms','পরিবর্তনশীল আবহাওয়া':'Changeable weather','ভালো':'Good','মাঝারি':'Moderate','সংবেদনশীলদের জন্য অস্বাস্থ্যকর':'Unhealthy for sensitive groups','অস্বাস্থ্যকর':'Unhealthy','খুব অস্বাস্থ্যকর':'Very unhealthy','ছাতা সঙ্গে নিন':'Take an umbrella','ছোট ছাতা সঙ্গে রাখুন':'Carry a small umbrella','বৃষ্টির জন্য ছাতা দরকার হওয়ার সম্ভাবনা কম':'An umbrella is unlikely to be needed for rain','আজ ছাতা সঙ্গে নিয়ে বের হোন।':'Take an umbrella with you today.','আজ বৃষ্টির চেয়ে বাতাসের মানের দিকে বেশি নজর দিন।':'Pay more attention to air quality than rain today.','আজ সকালে হালকা গরম পোশাক সুবিধাজনক হবে।':'Light warm clothing will be comfortable this morning.','আজ বের হওয়ার আগে তাপমাত্রা ও বাতাসের অবস্থা দেখে নিন।':'Check temperature and air conditions before going out today.','ছাতা':'Umbrella','তাপমাত্রা':'Temperature','এখন':'Now','আজ':'Today','বাতাসের গতি':'Wind speed','তথ্য লোড হচ্ছে…':'Loading data…','তথ্য এখন পাওয়া যাচ্ছে না।':'Data is not available right now.','তথ্য পাওয়া যাচ্ছে না':'Data unavailable','খুঁজুন':'Search','বাংলা বা ইংরেজি নামে বাংলাদেশের শহর খুঁজুন।':'Search Bangladeshi cities by Bangla or English name.','বড় শহরগুলোর বর্তমান অবস্থা':'Current conditions in major cities','তথ্য কতটা নির্ভরযোগ্য?':'How reliable is the data?','জরুরি আবহাওয়ায় কী করব?':'What should I do in severe weather?','আমার শহর খুঁজে পাব কীভাবে?':'How do I find my city?','প্রতিদিন আপডেট পাব কীভাবে?':'How can I get daily updates?'};
+ const map={'আজকের আবহাওয়া সংবাদ':'Today’s weather news','আজকের আপডেট':'Today’s update','ঢাকার সিদ্ধান্ত':'Dhaka’s decision','আজকের':'Today’s','ঢাকার':'Dhaka’s','ঢাকা':'Dhaka','চট্টগ্রাম':'Chattogram','খুলনা':'Khulna','রাজশাহী':'Rajshahi','সিলেট':'Sylhet','বরিশাল':'Barishal','রংপুর':'Rangpur','ময়মনসিংহ':'Mymensingh','কক্সবাজার':'Cox’s Bazar','কুমিল্লা':'Cumilla','পরিষ্কার আকাশ':'Clear sky','আংশিক মেঘলা':'Partly cloudy','মেঘলা':'Cloudy','কুয়াশা':'Fog','বৃষ্টির ঝাপটা':'Rain showers','বজ্রসহ বৃষ্টি':'Thunderstorms','পরিবর্তনশীল আবহাওয়া':'Changeable weather','ভালো':'Good','মাঝারি':'Moderate','সংবেদনশীলদের জন্য অস্বাস্থ্যকর':'Unhealthy for sensitive groups','অস্বাস্থ্যকর':'Unhealthy','খুব অস্বাস্থ্যকর':'Very unhealthy','ছাতা সঙ্গে নিন':'Take an umbrella','ছোট ছাতা সঙ্গে রাখুন':'Carry a small umbrella','বৃষ্টির জন্য ছাতা দরকার হওয়ার সম্ভাবনা কম':'An umbrella is unlikely to be needed for rain','আজ ছাতা সঙ্গে নিয়ে বের হোন।':'Take an umbrella with you today.','আজ বৃষ্টির চেয়ে বাতাসের মানের দিকে বেশি নজর দিন।':'Pay more attention to air quality than rain today.','আজ সকালে হালকা গরম পোশাক সুবিধাজনক হবে।':'Light warm clothing will be comfortable this morning.','আজ বের হওয়ার আগে তাপমাত্রা ও বাতাসের অবস্থা দেখে নিন।':'Check temperature and air conditions before going out today.','ছাতা':'Umbrella','তাপমাত্রা':'Temperature','এখন':'Now','আজ':'Today','বাতাসের গতি':'Wind speed','তথ্য লোড হচ্ছে…':'Loading data…','তথ্য এখন পাওয়া যাচ্ছে না।':'Data is not available right now.','তথ্য পাওয়া যাচ্ছে না':'Data unavailable','খুঁজুন':'Search','বাংলা বা ইংরেজি নামে বাংলাদেশের শহর খুঁজুন।':'Search Bangladeshi cities by Bangla or English name.','বড় শহরগুলোর বর্তমান অবস্থা':'Current conditions in major cities','তথ্য কতটা নির্ভরযোগ্য?':'How reliable is the data?','জরুরি আবহাওয়ায় কী করব?':'What should I do in severe weather?','আমার শহর খুঁজে পাব কীভাবে?':'How do I find my city?','প্রতিদিন আপডেট পাব কীভাবে?':'How can I get daily updates?'};
  function tr(s){let out=s;Object.entries(map).sort((a,b)=>b[0].length-a[0].length).forEach(([k,v])=>{out=out.split(k).join(v)});out=out.replace(/বৃষ্টির সম্ভাবনা/g,'Rain probability').replace(/অনুভূত/g,'Feels like').replace(/কিমি\/ঘণ্টা/g,'km/h').replace(/তথ্য:/g,'Data:').replace(/যাচাই:/g,'Checked:').replace(/পরিবর্তন হতে পারে/g,'can change');return out}
  function apply(){if(document.documentElement.lang!=='en')return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(/[ঀ-৿]/.test(n.textContent))n.textContent=tr(n.textContent)});document.querySelectorAll('input[placeholder]').forEach(i=>i.placeholder='e.g. Dhaka, Sylhet, Cox’s Bazar')}
  document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTimeout(apply,50)});
@@ -148,7 +148,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
  const $id=id=>document.getElementById(id);
  const en=()=>document.documentElement.lang==='en';
  const num=n=>en()?String(n):bn(n);
- const state={lat:23.8103,lon:90.4125,name:'ঢাকা',sub:'বাংলাদেশ',tz:'Asia/Dhaka',timer:null,refresh:null,searchSeq:0};
+ const state={lat:23.8103,lon:90.4125,name:en()?'Dhaka':'ঢাকা',sub:en()?'Bangladesh':'বাংলাদেশ',tz:'Asia/Dhaka',timer:null,refresh:null,searchSeq:0,geoNote:''};
 
  // Bangladesh revised civil calendar (2019): 1 Boishakh = 14 April;
  // Boishakh–Ashwin 31 days, Kartik–Magh 30, Falgun 29 (30 in leap year), Choitro 30.
@@ -182,7 +182,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
      try{
        const parts=new Intl.DateTimeFormat(en()?'en-u-ca-islamic-umalqura':'bn-BD-u-ca-islamic-umalqura',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).formatToParts(noon);
        const get=t=>(parts.find(p=>p.type===t)||{}).value||'';
-       hijri=en()?`${get('day')} ${get('month')} ${get('year')} AH` :`${get('day')} ${get('month')} ${get('year')}`;
+       hijri=en()?`${get('day')} ${get('month')} ${get('year')}` :`${get('day')} ${get('month')} ${get('year')}`;
      }catch(e){hijri='—'}
      $id('liveDateHijri').textContent=hijri;
    }catch(e){/* keep previous values */}
@@ -220,7 +220,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
        :[['অনুভূত',bn(fmt(c.apparent_temperature))+'°C'],['আর্দ্রতা',bn(fmt(c.relative_humidity_2m))+'%'],['বাতাস',bn(fmt(c.wind_speed_10m))+' কিমি/ঘণ্টা'],['বৃষ্টির সম্ভাবনা',bn(fmt(w.daily.precipitation_probability_max[0]))+'%']];
      $id('liveChips').innerHTML=chips.map(([k,v])=>`<span class="live-chip">${k} <b>${v}</b></span>`).join('');
      const upd=new Intl.DateTimeFormat(en()?'en-GB':'bn-BD',{timeZone:state.tz,hour:'numeric',minute:'2-digit',hour12:true}).format(new Date());
-     setStatus(en()?`Live · Open-Meteo · Updated ${upd}`:`লাইভ · Open-Meteo · আপডেট ${upd}`);
+     setStatus(state.geoNote||(en()?`Live · Open-Meteo · Updated ${upd}`:`লাইভ · Open-Meteo · আপডেট ${upd}`));
      tickClock();
    }catch(e){
      setStatus(en()?'Live data is unavailable right now.':'এই মুহূর্তে লাইভ তথ্য পাওয়া যাচ্ছে না।');
@@ -245,12 +245,14 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
    navigator.geolocation.getCurrentPosition(async pos=>{
      state.lat=+pos.coords.latitude.toFixed(4);state.lon=+pos.coords.longitude.toFixed(4);
      const place=await reverseName(state.lat,state.lon);
-     state.name=place.name;state.sub=place.sub;
+     state.name=place.name;state.sub=place.sub;state.geoNote='';
      loadLiveWeather();scheduleRefresh();
    },err=>{
      $id('livePlace').textContent=state.name;$id('livePlaceSub').textContent=state.sub;
-     if(err&&err.code===1)setStatus(en()?'Location permission denied — showing Dhaka. Search or allow location to change it.':'লোকেশনের অনুমতি পাওয়া যায়নি — ঢাকা দেখানো হচ্ছে। সার্চ করে বা অনুমতি দিয়ে বদলাতে পারবেন।');
-     else setStatus(en()?'Could not detect location — showing Dhaka.':'লোকেশন শনাক্ত করা যায়নি — ঢাকা দেখানো হচ্ছে।');
+     state.geoNote=(err&&err.code===1)
+       ?(en()?'Location permission off — showing Dhaka. Tap the target icon to allow it.':'লোকেশনের অনুমতি বন্ধ — ঢাকা দেখানো হচ্ছে। টার্গেট আইকনে চাপ দিয়ে অনুমতি দিন।')
+       :(en()?'Could not detect location — showing Dhaka.':'লোকেশন শনাক্ত করা যায়নি — ঢাকা দেখানো হচ্ছে।');
+     setStatus(state.geoNote);
    },{enableHighAccuracy:false,timeout:9000,maximumAge:5*60*1000});
  }
  // Animated expanding search
@@ -285,7 +287,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
        results.querySelectorAll('.live-result').forEach(b=>b.addEventListener('click',()=>{
          const x=items[+b.dataset.i];
          state.lat=x.latitude;state.lon=x.longitude;state.name=x.name;
-         state.sub=[x.admin1,x.country].filter(Boolean).join(' · ');
+         state.sub=[x.admin1,x.country].filter(Boolean).join(' · ');state.geoNote='';
          toggleSearch(false);input.value='';results.innerHTML='';
          loadLiveWeather();scheduleRefresh();
        }));
