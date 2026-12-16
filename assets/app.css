@@ -165,3 +165,14 @@ html[data-theme="dark"] .decision-place{color:#7dd3fc}
 .footer-grid a{display:block;padding:3px 0}
 .footer-grid .muted{display:block;margin-top:6px}
 @media(max-width:560px){.live-results{top:calc(100% + 6px)}}
+
+/* Search suggestions: scrollable dropdown */
+.live-results{max-height:min(330px,52vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(125,211,252,.8) rgba(255,255,255,.12)}
+.live-results::-webkit-scrollbar{width:8px}
+.live-results::-webkit-scrollbar-track{background:rgba(255,255,255,.10);border-radius:99px}
+.live-results::-webkit-scrollbar-thumb{background:rgba(125,211,252,.85);border-radius:99px}
+.live-result.active{background:rgba(251,191,36,.32);border-color:rgba(251,191,36,.75);transform:translateX(4px)}
+@media(max-width:560px){.live-results{max-height:min(300px,46dvh)}}
+.live-search{transition:max-height .32s cubic-bezier(.2,.8,.25,1),opacity .22s ease,transform .3s cubic-bezier(.2,.8,.25,1),margin .3s}
+.live-result{animation:resultIn .22s ease both}
+@keyframes resultIn{from{transform:translateY(6px)}to{transform:none}}

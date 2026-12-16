@@ -297,9 +297,22 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
  }
  searchBtn.addEventListener('click',()=>toggleSearch());
  $id('liveLocateBtn').addEventListener('click',()=>useMyLocation(true));
+ let activeIdx=-1;
+ function setActive(idx){
+   const rows=[...results.querySelectorAll('.live-result')];
+   if(!rows.length){activeIdx=-1;return}
+   activeIdx=(idx+rows.length)%rows.length;
+   rows.forEach((r,i)=>r.classList.toggle('active',i===activeIdx));
+   rows[activeIdx].scrollIntoView({block:'nearest'});
+ }
  input.addEventListener('keydown',e=>{
    if(e.key==='Escape'){toggleSearch(false);searchBtn.focus()}
-   if(e.key==='Enter'){const first=results.querySelector('.live-result');if(first)first.click()}
+   else if(e.key==='ArrowDown'){e.preventDefault();setActive(activeIdx+1)}
+   else if(e.key==='ArrowUp'){e.preventDefault();setActive(activeIdx-1)}
+   else if(e.key==='Enter'){const rows=results.querySelectorAll('.live-result');const target=rows[activeIdx]||rows[0];if(target)target.click()}
+ });
+ document.addEventListener('click',e=>{
+   if(searchBox.classList.contains('open')&&!card.contains(e.target))toggleSearch(false);
  });
  input.addEventListener('input',()=>{
    clearTimeout(debounce);
@@ -314,9 +327,9 @@ document.addEventListener('click',e=>{if(e.target.closest('.lang-toggle'))setTim
        if(seq!==state.searchSeq)return;
        let items=(j.results||[]).filter(x=>x.country_code==='BD');
        const seen=new Set();items=items.filter(x=>{const k=(x.name||'').toLowerCase()+'|'+(x.admin1||'');if(seen.has(k))return false;seen.add(k);return true});
-       items.sort((a,b)=>(b.population||0)-(a.population||0));items=items.slice(0,6);
+       items.sort((a,b)=>(b.population||0)-(a.population||0));items=items.slice(0,10);
        if(!items.length){results.innerHTML=`<p class="live-search-note">${en()?'No place in Bangladesh found. Try the English name.':'বাংলাদেশে এই জায়গাটি পাওয়া যায়নি। ইংরেজি নাম দিয়ে চেষ্টা করুন।'}</p>`;return}
-       results.innerHTML=items.map((x,i)=>`<button type="button" class="live-result" role="option" style="animation-delay:${i*55}ms" data-i="${i}"><span>${x.name}</span><small>${[x.admin1,x.country].filter(Boolean).join(' · ')}</small></button>`).join('');
+       activeIdx=-1;results.innerHTML=items.map((x,i)=>`<button type="button" class="live-result" role="option" style="animation-delay:${i*55}ms" data-i="${i}"><span>${x.name}</span><small>${[x.admin1,x.country].filter(Boolean).join(' · ')}</small></button>`).join('');
        results.querySelectorAll('.live-result').forEach(b=>b.addEventListener('click',()=>{
          const x=items[+b.dataset.i];
          state.lat=x.latitude;state.lon=x.longitude;state.name=x.name;
